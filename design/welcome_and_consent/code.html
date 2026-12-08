@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PerfectPose — Welcome and Consent</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFB84D',
+        'on-primary': '#0E0E12',
+        'primary-container': '#33250F',
+        'on-primary-container': '#FFDDB3',
+        'secondary': '#FF7A6B',
+        'on-secondary': '#0E0E12',
+        'secondary-container': '#381B18',
+        'on-secondary-container': '#FFDAD5',
+        'success': '#4ADE80',
+        'on-success': '#0E0E12',
+        'success-container': '#132E1E',
+        'on-success-container': '#BBF7D0',
+        'error': '#FF5449',
+        'on-error': '#0E0E12',
+        'background': '#0E0E12',
+        'on-background': '#F5F5F7',
+        'surface': '#1A1A22',
+        'on-surface': '#F5F5F7',
+        'surface-variant': '#24242E',
+        'on-surface-variant': '#B8B6C0',
+        'outline': '#2E2E3A',
+        'outline-variant': '#23232D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <main class="min-h-[884px] w-full flex flex-col items-center justify-between px-page-margin py-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="w-full max-w-md flex-1 flex flex-col justify-between gap-gutter-xl">
+
+      <!-- Top Brand Header -->
+      <header class="flex items-center justify-between pt-gutter-sm">
+        <div class="inline-flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface border border-outline text-primary" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 8V6a2 2 0 0 1 2-2h2"></path>
+              <path d="M4 16v2a2 2 0 0 0 2 2h2"></path>
+              <path d="M16 4h2a2 2 0 0 1 2 2v2"></path>
+              <path d="M16 20h2a2 2 0 0 0 2-2v-2"></path>
+              <circle cx="12" cy="12" r="3.5"></circle>
+            </svg>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-background tracking-tight">PerfectPose</span>
+        </div>
+      </header>
+
+      <!-- Hero & Privacy Assurance -->
+      <section class="flex flex-col gap-gutter-lg my-auto py-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-background text-balance">Take better photos, live.</h1>
+
+          <!-- COMPONENT: typography-body -->
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">Real-time tips on light, framing and pose.</p>
+        </div>
+
+        <!-- Privacy Card -->
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" aria-label="Privacy commitments" class="w-full rounded-lg bg-surface text-on-surface border border-outline p-gutter-lg flex flex-col gap-gutter-md">
+          <ul class="flex flex-col gap-gutter-md">
+            <li class="flex items-start gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-success-container text-success shrink-0 mt-0.5" aria-hidden="true">
+                <span class="material-symbols-outlined text-[18px]">check</span>
+              </span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">Camera is used only while you&#39;re on this screen</span>
+            </li>
+
+            <li class="flex items-start gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-success-container text-success shrink-0 mt-0.5" aria-hidden="true">
+                <span class="material-symbols-outlined text-[18px]">check</span>
+              </span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">Photos are processed, never saved</span>
+            </li>
+
+            <li class="flex items-start gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-success-container text-success shrink-0 mt-0.5" aria-hidden="true">
+                <span class="material-symbols-outlined text-[18px]">check</span>
+              </span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">We never rate your looks, only light and framing</span>
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- Actions & Trust Badge -->
+      <footer class="flex flex-col items-center gap-gutter-sm pb-gutter-xs">
+        <!-- COMPONENT: button-with-icon -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[56px] px-gutter-xl py-3.5 rounded-full bg-primary text-on-primary font-headline text-label-lg transition-colors duration-state-change ease-state-change hover:brightness-105 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_camera</span>
+          <span data-design-text-token="label-lg">Allow camera and start</span>
+        </button>
+
+        <!-- COMPONENT: button-tertiary -->
+        <button id="how-it-works-btn" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg py-2.5 rounded-full bg-transparent text-on-surface-variant font-body text-body-md transition-colors duration-state-change ease-state-change hover:text-on-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="body-md">How does it work?</span>
+        </button>
+
+        <div class="pt-gutter-xs">
+          <!-- COMPONENT: badge-status -->
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-surface text-on-surface-variant border border-outline font-label text-label-md">
+            <span class="material-symbols-outlined text-success text-[16px]" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-md">Processed, not saved</span>
+          </span>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Progressive Disclosure Sheet: How does it work? -->
+  <div id="how-it-works-sheet" role="dialog" aria-modal="true" aria-labelledby="how-it-works-title" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-background/80 p-gutter-md">
+    <div class="w-full max-w-md rounded-lg bg-surface border border-outline p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h2 id="how-it-works-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">How PerfectPose works</h2>
+        <!-- COMPONENT: button-icon -->
+        <button id="close-sheet-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-variant text-on-surface border border-outline transition-colors duration-state-change ease-state-change hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <ul class="flex flex-col gap-gutter-md">
+        <li class="flex items-start gap-gutter-md">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary-container text-primary shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-[20px]">wb_sunny</span>
+          </span>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Light check</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Spots harsh shadows or backlighting and suggests a quick angle shift.</span>
+          </div>
+        </li>
+        <li class="flex items-start gap-gutter-md">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary-container text-primary shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-[20px]">crop_free</span>
+          </span>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Framing guides</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Gently nudges headroom, horizon level, and subject balance.</span>
+          </div>
+        </li>
+        <li class="flex items-start gap-gutter-md">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-secondary-container text-secondary shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-[20px]">accessibility_new</span>
+          </span>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Natural pose cues</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Offers simple, encouraging posture tips while you frame the shot.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var openBtn = document.getElementById('how-it-works-btn');
+      var closeBtn = document.getElementById('close-sheet-btn');
+      var sheet = document.getElementById('how-it-works-sheet');
+      if (!openBtn || !closeBtn || !sheet) return;
+
+      openBtn.addEventListener('click', function () {
+        sheet.classList.remove('hidden');
+      });
+
+      closeBtn.addEventListener('click', function () {
+        sheet.classList.add('hidden');
+      });
+
+      sheet.addEventListener('click', function (e) {
+        if (e.target === sheet) {
+          sheet.classList.add('hidden');
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

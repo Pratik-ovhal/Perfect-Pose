@@ -1,0 +1,269 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PerfectPose — What Are You Shooting Today?</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFB84D',
+        'on-primary': '#0E0E12',
+        'primary-container': '#33250F',
+        'on-primary-container': '#FFDDB3',
+        'secondary': '#FF7A6B',
+        'on-secondary': '#0E0E12',
+        'secondary-container': '#381B18',
+        'on-secondary-container': '#FFDAD5',
+        'success': '#4ADE80',
+        'on-success': '#0E0E12',
+        'success-container': '#132E1E',
+        'on-success-container': '#BBF7D0',
+        'error': '#FF5449',
+        'on-error': '#0E0E12',
+        'background': '#0E0E12',
+        'on-background': '#F5F5F7',
+        'surface': '#1A1A22',
+        'on-surface': '#F5F5F7',
+        'surface-variant': '#24242E',
+        'on-surface-variant': '#B8B6C0',
+        'outline': '#2E2E3A',
+        'outline-variant': '#23232D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[884px] w-full flex flex-col items-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="w-full max-w-md flex-1 flex flex-col justify-between px-page-margin pt-gutter-lg">
+
+      <!-- Top Navigation -->
+      <header class="flex items-center justify-between pb-gutter-md">
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Go back" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface text-on-surface border border-outline transition-colors duration-state-change ease-state-change hover:bg-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </button>
+      </header>
+
+      <!-- Main Selection Content -->
+      <main class="flex-1 flex flex-col gap-gutter-lg pb-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-background text-balance">What are you shooting today?</h1>
+
+          <!-- COMPONENT: typography-body -->
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Pick a focus so your coach tailors live tips.</p>
+        </div>
+
+        <!-- 2x2 Selectable Grid -->
+        <div id="shoot-grid" role="radiogroup" aria-label="Photography subject" class="grid grid-cols-2 gap-gutter-md items-stretch">
+          <!-- Card 1: Portrait (Selected by default) -->
+          <!-- COMPONENT: card-interactive-2 -->
+          <button type="button" role="radio" aria-checked="true" data-shoot-card data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full rounded-lg bg-surface text-on-surface border-2 border-primary p-gutter-md flex flex-col justify-between gap-gutter-md text-left transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="w-full flex items-start justify-between gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded bg-primary-container text-primary shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[24px]">person</span>
+              </span>
+              <span data-check-indicator class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary text-on-primary shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[16px]">check</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Portrait</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Flattering light and head angles</span>
+            </div>
+          </button>
+
+          <!-- Card 2: Travel -->
+          <!-- COMPONENT: card-interactive-2 -->
+          <button type="button" role="radio" aria-checked="false" data-shoot-card data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full rounded-lg bg-surface text-on-surface border border-outline p-gutter-md flex flex-col justify-between gap-gutter-md text-left transition-colors duration-state-change ease-state-change hover:bg-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="w-full flex items-start justify-between gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded bg-surface-variant text-on-surface shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[24px]">landscape</span>
+              </span>
+              <span data-check-indicator class="hidden inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary text-on-primary shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[16px]">check</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Travel</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Level horizons and scenic depth</span>
+            </div>
+          </button>
+
+          <!-- Card 3: Product -->
+          <!-- COMPONENT: card-interactive-2 -->
+          <button type="button" role="radio" aria-checked="false" data-shoot-card data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full rounded-lg bg-surface text-on-surface border border-outline p-gutter-md flex flex-col justify-between gap-gutter-md text-left transition-colors duration-state-change ease-state-change hover:bg-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="w-full flex items-start justify-between gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded bg-surface-variant text-on-surface shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[24px]">category</span>
+              </span>
+              <span data-check-indicator class="hidden inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary text-on-primary shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[16px]">check</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Product</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Crisp focus and clean framing</span>
+            </div>
+          </button>
+
+          <!-- Card 4: Couple/Group -->
+          <!-- COMPONENT: card-interactive-2 -->
+          <button type="button" role="radio" aria-checked="false" data-shoot-card data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full rounded-lg bg-surface text-on-surface border border-outline p-gutter-md flex flex-col justify-between gap-gutter-md text-left transition-colors duration-state-change ease-state-change hover:bg-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="w-full flex items-start justify-between gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded bg-surface-variant text-on-surface shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[24px]">group</span>
+              </span>
+              <span data-check-indicator class="hidden inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary text-on-primary shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[16px]">check</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Couple / Group</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Balanced poses for everyone</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Optional Skill Level Chips -->
+        <section aria-labelledby="skill-level-label" class="flex flex-col gap-gutter-sm pt-gutter-xs">
+          <span id="skill-level-label" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Skill level (optional)</span>
+          <div id="skill-chips" role="radiogroup" aria-labelledby="skill-level-label" class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" role="radio" aria-checked="true" data-skill-chip class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg py-2.5 rounded-full bg-primary-container text-on-primary-container border border-primary font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-lg">Beginner</span>
+            </button>
+
+            <button type="button" role="radio" aria-checked="false" data-skill-chip class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg py-2.5 rounded-full bg-surface text-on-surface-variant border border-outline font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-lg">Intermediate</span>
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <!-- Sticky Bottom Primary Action -->
+      <footer class="sticky bottom-0 z-20 w-full bg-background pt-gutter-sm pb-gutter-xl">
+        <!-- COMPONENT: button-with-icon -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[56px] px-gutter-xl py-3.5 rounded-full bg-primary text-on-primary font-headline text-label-lg transition-colors duration-state-change ease-state-change hover:brightness-105 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_camera</span>
+          <span data-design-text-token="label-lg">Open camera</span>
+        </button>
+      </footer>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var cards = document.querySelectorAll('[data-shoot-card]');
+      cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          cards.forEach(function (c) {
+            c.setAttribute('aria-checked', 'false');
+            c.classList.remove('border-2', 'border-primary');
+            c.classList.add('border', 'border-outline', 'hover:bg-surface-variant');
+            var iconBox = c.querySelector('div > span:first-child');
+            if (iconBox) {
+              iconBox.classList.remove('bg-primary-container', 'text-primary');
+              iconBox.classList.add('bg-surface-variant', 'text-on-surface');
+            }
+            var check = c.querySelector('[data-check-indicator]');
+            if (check) check.classList.add('hidden');
+          });
+
+          card.setAttribute('aria-checked', 'true');
+          card.classList.remove('border', 'border-outline', 'hover:bg-surface-variant');
+          card.classList.add('border-2', 'border-primary');
+          var activeIconBox = card.querySelector('div > span:first-child');
+          if (activeIconBox) {
+            activeIconBox.classList.remove('bg-surface-variant', 'text-on-surface');
+            activeIconBox.classList.add('bg-primary-container', 'text-primary');
+          }
+          var activeCheck = card.querySelector('[data-check-indicator]');
+          if (activeCheck) activeCheck.classList.remove('hidden');
+        });
+      });
+
+      var chips = document.querySelectorAll('[data-skill-chip]');
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var isSelected = chip.getAttribute('aria-checked') === 'true';
+          chips.forEach(function (ch) {
+            ch.setAttribute('aria-checked', 'false');
+            ch.classList.remove('bg-primary-container', 'text-on-primary-container', 'border-primary');
+            ch.classList.add('bg-surface', 'text-on-surface-variant', 'border-outline', 'hover:bg-surface-variant', 'hover:text-on-surface');
+          });
+          if (!isSelected) {
+            chip.setAttribute('aria-checked', 'true');
+            chip.classList.remove('bg-surface', 'text-on-surface-variant', 'border-outline', 'hover:bg-surface-variant', 'hover:text-on-surface');
+            chip.classList.add('bg-primary-container', 'text-on-primary-container', 'border-primary');
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

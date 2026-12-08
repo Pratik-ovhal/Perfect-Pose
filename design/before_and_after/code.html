@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PerfectPose — Before and After</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFB84D',
+        'on-primary': '#0E0E12',
+        'primary-container': '#33250F',
+        'on-primary-container': '#FFDDB3',
+        'secondary': '#FF7A6B',
+        'on-secondary': '#0E0E12',
+        'secondary-container': '#381B18',
+        'on-secondary-container': '#FFDAD5',
+        'success': '#4ADE80',
+        'on-success': '#0E0E12',
+        'success-container': '#132E1E',
+        'on-success-container': '#BBF7D0',
+        'error': '#FF5449',
+        'on-error': '#0E0E12',
+        'background': '#0E0E12',
+        'on-background': '#F5F5F7',
+        'surface': '#1A1A22',
+        'on-surface': '#F5F5F7',
+        'surface-variant': '#24242E',
+        'on-surface-variant': '#B8B6C0',
+        'outline': '#2E2E3A',
+        'outline-variant': '#23232D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <main class="min-h-[884px] w-full flex flex-col items-center px-page-margin py-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="w-full max-w-md flex-1 flex flex-col justify-between gap-gutter-lg">
+
+      <!-- Top Bar -->
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Go back" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface text-on-surface border border-outline shrink-0 transition-colors duration-state-change ease-state-change hover:bg-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </button>
+
+        <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-background">Before &amp; After</h1>
+
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface text-on-surface border border-outline font-label text-label-md shrink-0">
+          <span class="material-symbols-outlined text-primary text-[16px]" aria-hidden="true">person</span>
+          <span data-design-text-token="label-md">Portrait</span>
+        </span>
+      </header>
+
+      <!-- Side-by-Side Comparison -->
+      <section aria-label="Photo comparison" class="grid grid-cols-2 gap-gutter-sm">
+        <!-- First shot -->
+        <figure class="relative aspect-[3/4] rounded-lg overflow-hidden bg-surface border border-outline">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB7UM91vpENqZkNxhyMh4U4gKhUhIoPp_BwK0LXu-utSCqjG718NTqzCVwIBzLkzJcutAtSEiEyqZsLBphKgikHJiKOCTPqhccIC2-q_YGYy1cAVotI2Wi4-DXWq2CvbBcIYuoTvf5L4ZlOQJt5xZPHJ0-X0aMqXKM8rRCsRwka4ZFM1eDO9kpO_iGQpp7FBHVVerDOqW2JM3WAnehO7Xkhc_MWzY62xHRkLgXOqdv7ZvzJBbNHt9dPJAf6DQ0bmS4HfOGgP2c" alt="First shot before coaching" class="w-full h-full object-cover object-center">
+          <figcaption class="absolute inset-x-0 bottom-0 p-gutter-sm bg-gradient-to-t from-background/90 via-background/40 to-transparent">
+            <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface text-on-surface border border-outline font-label text-label-sm">First shot</span>
+          </figcaption>
+        </figure>
+
+        <!-- After coaching -->
+        <figure class="relative aspect-[3/4] rounded-lg overflow-hidden bg-surface border-2 border-primary">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCPUV3WVvUXhvktNKKxp-ncyUty6WOObt4c1EpoFXHs1gMGnm4mS-RwVr-rV3xbKgel3dU0AcM_L_OT07q4qdHDO_tI7dfvSZhwef9BNil2vHQW62s-iPaGVnLRWumFdnVcj49Or4FP9Lin_oBSdfznYchz5NEA-ipB5st0dUgkfty7chUssTo9np57gKX_yvG8bUO_Q7GcQ6LvWFzBTJ-SV9OwZ-KcWPiSHIPRMzyNTGHTZVoTOQAkwMFW98jAUZ2L5g" alt="After coaching portrait" class="w-full h-full object-cover object-center">
+          <figcaption class="absolute inset-x-0 bottom-0 p-gutter-sm bg-gradient-to-t from-background/90 via-background/40 to-transparent">
+            <span data-design-text-token="label-sm" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">auto_awesome</span>
+              <span>After coaching</span>
+            </span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- What Improved Card -->
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" aria-labelledby="what-improved-title" class="w-full rounded-lg bg-surface text-on-surface border border-outline p-gutter-lg flex flex-col gap-gutter-md">
+        <header>
+          <h2 id="what-improved-title" data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">What improved</h2>
+        </header>
+
+        <ul class="flex flex-col gap-gutter-sm">
+          <li class="flex items-center gap-gutter-md">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-success-container text-success shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[18px]">check</span>
+            </span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Better light direction</span>
+          </li>
+
+          <li class="flex items-center gap-gutter-md">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-success-container text-success shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[18px]">check</span>
+            </span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Subject centered on thirds line</span>
+          </li>
+
+          <li class="flex items-center gap-gutter-md">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-success-container text-success shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[18px]">check</span>
+            </span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Less cluttered background</span>
+          </li>
+        </ul>
+      </article>
+
+      <!-- Actions & Privacy Note -->
+      <footer class="flex flex-col items-center gap-gutter-sm pb-gutter-xs">
+        <!-- Primary: Save to my device -->
+        <!-- COMPONENT: button-with-icon -->
+        <button id="save-device-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[56px] px-gutter-xl py-3.5 rounded-full bg-primary text-on-primary font-headline text-label-lg transition-colors duration-state-change ease-state-change hover:brightness-105 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+          <span id="save-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">save_alt</span>
+          <span id="save-label" data-design-text-token="label-lg">Save to my device</span>
+        </button>
+
+        <!-- Secondary: Try another shot -->
+        <!-- COMPONENT: button-tertiary -->
+        <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center min-h-[48px] px-gutter-xl py-3 rounded-full bg-surface text-on-surface border border-outline font-headline text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-lg">Try another shot</span>
+        </button>
+
+        <p class="inline-flex items-center gap-1.5 pt-gutter-xs text-on-surface-variant font-label text-label-md">
+          <span class="material-symbols-outlined text-success text-[16px]" aria-hidden="true">verified_user</span>
+          <span data-design-text-token="label-md">Photos stay on your device only.</span>
+        </p>
+      </footer>
+
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var saveBtn = document.getElementById('save-device-btn');
+      var saveIcon = document.getElementById('save-icon');
+      var saveLabel = document.getElementById('save-label');
+      if (!saveBtn || !saveIcon || !saveLabel) return;
+
+      saveBtn.addEventListener('click', function () {
+        saveIcon.textContent = 'check_circle';
+        saveLabel.textContent = 'Saved to your device';
+        saveBtn.classList.remove('bg-primary', 'text-on-primary');
+        saveBtn.classList.add('bg-success', 'text-on-success');
+      });
+    })();
+  </script>
+
+
+</body></html>
