@@ -63,3 +63,25 @@ export function stopCameraStream(stream: MediaStream | null): void {
     track.stop();
   }
 }
+
+/**
+ * Capture a full-resolution JPEG data URL from the live video element in RAM only.
+ */
+export function captureFullResDataUrl(video: HTMLVideoElement, mirror = false): string | null {
+  const vw = video.videoWidth;
+  const vh = video.videoHeight;
+  if (!vw || !vh) return null;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = vw;
+  canvas.height = vh;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+
+  if (mirror) {
+    ctx.translate(vw, 0);
+    ctx.scale(-1, 1);
+  }
+  ctx.drawImage(video, 0, 0, vw, vh);
+  return canvas.toDataURL('image/jpeg', 0.92);
+}

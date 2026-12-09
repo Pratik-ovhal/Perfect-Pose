@@ -7,3 +7,6 @@ dist
 build
 .DS_Store
 PLAN.md
+.env.example
+.vercel
+.env*
