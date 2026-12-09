@@ -23,4 +23,4 @@ PerfectPose is a mobile-first, real-time AI photography coach that helps anyone 
 - **Hosting:** Vercel Free (HTTPS required for mobile `getUserMedia`)
 
 ---
-ore & After):** Show the side-by-side comparison, honest `"What improved"` bullets, and tap `"Save to my device"` to demonstrate local-only saving.
+Check this out : https://perfectpose.vercel.app/
